@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"이야기 글 상세","url":"https://subinpartners.github.io/an-myungsook-website/story/post.html"}</script>
 <meta name="google-site-verification" content="Ylb9SW1oJ97iEDNj-5lR_IoSaZ2RMV7LyUWL3eBM-fE" />
 <link rel="stylesheet" href="../readability.css?v=20261111">
+<meta name="generated-posts" content="housing-review-20261212 eunma-listings-20261124-20261124 property-message-20261123 ai-delegation-20261120 seoul-office-transactions-20261119-20261119 fashion-city-20261118-20261118 ai-mock-investment-20261118-20261118 longholding-tax-20261117-20261117 real-estate-cashflow-20261116 experience-wisdom-customer-20261115 home-saturday-20261114 housing-outlook-2027-jeonse-20261113 seongsu-yeonmujang-price-20261112 commercial-outlook-20261111-20261111 market-four-signals-20261111 first-story-20260829">
 </head>
 
 <body id="top">
@@ -186,6 +187,11 @@
     posts.forEach(function(p,i){ if (String(p.id) === id || (p.url && String(p.url).replace(/\.html$/,'') === id)) idx = i; });
     if (idx < 0){ notFound(); return; }
     var post = posts[idx];
+    var generated = document.querySelector('meta[name="generated-posts"]');
+    if (generated && generated.content.split(' ').includes(post.id)) {
+      location.replace(encodeURIComponent(post.id) + '.html' + location.hash);
+      return;
+    }
     setMeta(post);
 
     var art = el('article');

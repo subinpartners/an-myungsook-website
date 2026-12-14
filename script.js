@@ -70,8 +70,7 @@ if (latestPosts) {
         .slice(0, 3).forEach(post => {
           const card = document.createElement('a');
           card.className = 'story-card latest-card';
-          card.href = post.url ? new URL(String(post.url), new URL('story/', location.href)).href
-            : (["market-four-signals-20261111","first-story-20260829"].includes(post.id) ? 'story/' + encodeURIComponent(post.id) + '.html' : 'story/post.html?id=' + encodeURIComponent(post.id || ''));
+          card.href = (latestPosts.dataset.generated || '').split(' ').includes(post.id) ? 'story/' + encodeURIComponent(post.id) + '.html' : 'story/post.html?id=' + encodeURIComponent(post.id || '');
           const date = textElement('time', 'category', String(post.date || ''));
           date.dateTime = String(post.date || '');
           card.append(date, textElement('h3', '', post.title || '(제목 없음)'),
@@ -81,6 +80,6 @@ if (latestPosts) {
       if (!posts.length) latestPosts.append(textElement('p', 'muted', '첫 번째 이야기를 준비하고 있습니다.'));
     })
     .catch(() => {
-      latestPosts.replaceChildren(textElement('p', 'muted', '이야기를 불러오지 못했습니다. 잠시 후 다시 방문해주세요.'));
+      if (!latestPosts.children.length) latestPosts.replaceChildren(textElement('p', 'muted', '이야기를 불러오지 못했습니다. 잠시 후 다시 방문해주세요.'));
     });
 }

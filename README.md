@@ -18,3 +18,7 @@
 ## GitHub Pages
 
 저장소 Settings → Pages에서 Deploy from a branch를 선택하고 `main` 브랜치의 `/ (root)`를 지정하면 정적 사이트로 게시할 수 있습니다. 저장소 공개 범위 및 계정 요금제에 따라 Pages 이용 가능 여부가 달라질 수 있습니다.
+
+
+## 자동 SEO 배포
+GitHub Pages Settings → Pages → Source를 GitHub Actions로 선택하면 `.github/workflows/seo-pages.yml`이 main 변경 및 수동 실행 시 정적 게시글·사이트맵을 생성하고 배포합니다. AI 비서는 기존 `story/posts.json` 및 이미지 파일만 변경하면 됩니다. 세부 안내는 `story/README.md` 참고.
