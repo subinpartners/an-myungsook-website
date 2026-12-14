@@ -69,6 +69,6 @@ for (const [name, content] of Object.entries(output)) fs.writeFileSync(path.join
 const posts=JSON.parse(files['story/posts.json']);
 for (const p of posts) {
   if (!fs.existsSync(path.join(root,'story',p.id+'.html'))) throw Error('Missing article: '+p.id);
-  if (p.image && /^assets\\/[A-Za-z0-9_-]+\\.(?:jpg|jpeg|png|webp)$/.test(p.image.src) && !fs.existsSync(path.join(root,'story',p.image.src))) throw Error('Missing image: '+p.image.src);
+  if (p.image && /^assets\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/.test(p.image.src) && !fs.existsSync(path.join(root,'story',p.image.src))) throw Error('Missing image: '+p.image.src);
 }
 console.log('SEO: '+posts.length+' articles, '+(posts.length+4)+' sitemap URLs');
